@@ -26,3 +26,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:780px){.industry-hero-visual:after{background:linear-gradient(180deg,#1E466B,transparent 65%)}.site-header nav{background:#1E466B}.nav-preview{display:none}.hero h1{overflow-wrap:break-word}.section h2{font-size:clamp(28px,8vw,42px)}}
 @media(max-width:640px){.catalog-category-grid{grid-template-columns:1fr}.catalog-category img{height:200px}.catalog-link-row,.catalog-actions{gap:10px}.catalog-pill{white-space:normal}.catalog-rfq .wrap{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-enter,[data-reveal]{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}}
+
+.hx-feature-image{width:100%;display:block;border-radius:12px;object-fit:cover;box-shadow:0 14px 34px rgba(18,58,90,.12)}
+.hx-feature-image-medium{max-width:620px;margin-inline:auto}
+.hx-feature-image-pump{max-width:560px;max-height:760px;margin-inline:auto}
+.hx-split-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+.hx-image-stack{display:grid;gap:22px}
+.hx-grid-single{grid-template-columns:1fr!important}
+@media(max-width:780px){.hx-split-grid{grid-template-columns:1fr;gap:28px}.hx-feature-image-medium,.hx-feature-image-pump{max-width:none;max-height:none}}
+
+/* Product feature readability and navigation */
+.pump-feature{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pump-feature .hx-feature-image-pump{width:100%;height:auto;max-width:480px;max-height:420px;object-fit:contain;box-shadow:none;border-radius:4px}
+.catalog-category[id]{scroll-margin-top:100px}
+@media(max-width:780px){.pump-feature{grid-template-columns:1fr}.pump-feature .hx-feature-image-pump{max-height:320px;max-width:100%}}
