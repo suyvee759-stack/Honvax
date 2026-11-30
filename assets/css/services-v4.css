@@ -1,0 +1,40 @@
+/* HONVAX V4.0 — service page only */
+.services-v4{--navy:#203D56;--navy-deep:#1E466B;--muted:#45627A;--soft:#EAF3FA;--blue:#346D99;--cyan:#9DDCF2;background:#F8FBFD;color:#203D56}
+.services-v4 main p,.services-v4 main li{font-size:16px;line-height:1.65;font-weight:400}
+.services-v4 main p{max-width:72ch}
+.services-v4 main .section-label,.services-v4 main .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em}
+.services-v4 .service-hub-hero{background:radial-gradient(ellipse at 100% 10%,#4E84B0 0%,transparent 58%),linear-gradient(115deg,#1E466B 35%,#295A83 100%)}
+.services-v4 .service-hub-copy h1{color:#F0F5FA;font-size:clamp(38px,4.6vw,64px);line-height:1.08;font-weight:600;text-shadow:none}
+.services-v4 .service-hub-copy .lead{color:#DCE8F2;font-size:17px;line-height:1.65}
+.services-v4 .service-value-map{background:#1E466B;border-color:#7198B7}
+.services-v4 .service-value-map>div{grid-template-columns:32px 1fr;gap:8px 16px;border-color:#7198B7}
+.services-v4 .service-value-map strong{grid-column:2;color:#F0F5FA;font-size:16px;font-weight:500;line-height:1.65}
+.services-v4 .service-value-map p{color:#9DDCF2;font-size:12px;font-weight:700}
+.services-v4 .service-value-map aside{color:#DCE8F2;font-size:16px}
+.services-v4 .service-hub-text-link{color:#F0F5FA;font-size:16px}
+.services-v4 .button-light{background:#F0F5FA;color:#1E466B!important}
+.services-v4 .service-offer-grid,.services-v4 .service-faq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.services-v4 .service-offer-grid article{border-top:2px solid #4E84B0;padding:24px 0;display:flex;flex-direction:column;align-items:flex-start}
+.services-v4 .service-offer-grid article>span{color:#346D99;font-weight:700;font-size:14px}
+.services-v4 .service-offer-grid h3,.services-v4 .service-faq h3{font-size:23px;line-height:1.3;margin:14px 0;color:#203D56}
+.services-v4 .service-offer-grid p,.services-v4 .service-faq p{color:#45627A}
+.services-v4 .service-offer-grid ul{padding-left:20px;margin:0 0 20px;color:#45627A}
+.services-v4 .service-offer-grid a{margin-top:auto}
+.services-v4 .service-work-stage>header a{font-size:15px}
+.services-v4 .service-work-columns h4{font-size:15px;letter-spacing:0}
+.services-v4 .service-work-stage>footer{background:#EAF3FA;color:#203D56;border-top:1px solid #BCD3E4}
+.services-v4 .service-work-stage>footer strong{font-size:14px}
+.services-v4 .service-work-stage>footer p{color:#45627A}
+.services-v4 .boundary-panel.formal{background:#1E466B;border-color:#9DDCF2}
+.services-v4 .boundary-panel.formal h3{color:#F0F5FA}
+.services-v4 .boundary-panel.formal li{color:#DCE8F2}
+.services-v4 .service-faq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.services-v4 .service-faq-grid article{border-top:1px solid #BCD3E4;padding:15px 0}
+.services-v4 .cta{background:#1E466B;color:#F0F5FA}
+.services-v4 .cta h2{color:#F0F5FA}
+.services-v4 .cta p:not(.section-label){color:#DCE8F2}
+.services-v4 .service-cta-actions{display:grid;gap:16px;justify-items:start;flex-shrink:0}
+.services-v4 a:focus-visible,.services-v4 button:focus-visible{outline:3px solid #4E84B0;outline-offset:4px}
+@media(max-width:780px){.services-v4 .service-offer-grid,.services-v4 .service-faq-grid,.services-v4 .boundary-grid{grid-template-columns:1fr}.services-v4 .service-hub-hero-grid{padding-bottom:35px}.services-v4 .service-value-map{margin:0}.services-v4 .service-cta-actions{justify-items:stretch}.services-v4 .service-hub-text-link{width:auto}.services-v4 .service-hub-copy h1{font-size:clamp(34px,9vw,44px)}}
+
+.services-v4 .site-header nav a,.services-v4 .site-footer a,.services-v4 .site-footer p{color:#DCE8F2}.services-v4 .site-header .brand,.services-v4 .site-footer .brand,.services-v4 .site-footer h2{color:#F0F5FA}.services-v4 .site-header nav .nav-cta{background:#F0F5FA;color:#1E466B!important}.services-v4 .service-hub-copy .section-label{color:#9DDCF2}.services-v4 .section .section-label{color:#346D99}
