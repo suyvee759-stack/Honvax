@@ -58,12 +58,12 @@
       title: "Real supply categories",
       text: "Explore selected equipment and engineering supply areas, then send the exact requirement for availability and technical confirmation.",
       links: [
-        ["Used Equipment", "Selected used machinery and actual equipment photographs", "used-equipment.html"],
+        ["Used Construction Machinery", "Selected used machinery and actual equipment photographs", "used-equipment.html"],
         ["Pumps & Water Equipment", "Split-case, vertical-turbine, slurry and dewatering pumps", "pumps-water-equipment.html"],
         ["Electrical & Energy Equipment", "Electrical components and generator packages", "products-equipment.html#electrical"],
-        ["Valves & Flow Control", "Waterworks and industrial valves", "products-equipment.html#valves"],
+        ["Valves & Flow Control", "Waterworks and industrial valves", "valves-flow-control.html"],
         ["Engineering & Mining Tyres", "Earthmoving and mining tyres", "products-equipment.html#tyres"],
-        ["Architectural Materials & Tents", "Decorative finishes and modular structures", "products-equipment.html#decorative"]
+        ["Architectural Materials & Tents", "Decorative finishes and modular structures", "architectural-materials-tents.html"]
       ]
     }
   };
@@ -119,6 +119,9 @@
       link.addEventListener("focus", () => openPreview(link, data));
     });
 
+    preview.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closePreview();
+    });
     header.addEventListener("mouseleave", () => {
       closeTimer = window.setTimeout(closePreview, 120);
     });
@@ -160,6 +163,8 @@
     "generators.html": { section: "Power & Generators", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Power & Energy", "power-energy.html"], ["All products", "products-equipment.html"], ["Send Your RFQ", "send-your-rfq.html"]] },
     "product-catalogue.html": { section: "Parts & Accessories", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["All products", "products-equipment.html"], ["Send Your RFQ", "send-your-rfq.html"]] },
     "pumps-water-equipment.html": { section: "Pumps & Water Equipment", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Water & Municipal", "water-municipal.html"], ["Send Your RFQ", "send-your-rfq.html?subject=Pump%20enquiry"]] },
+    "valves-flow-control.html": { section: "Valves & Flow Control", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["All products", "products-equipment.html#valves"], ["Send Your RFQ", "send-your-rfq.html?subject=Valve%20enquiry"]] },
+    "architectural-materials-tents.html": { section: "Architectural Materials & Tents", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["All products", "products-equipment.html#decorative"], ["Send Your RFQ", "send-your-rfq.html?subject=Architectural%20materials%20or%20tent%20enquiry"]] },
     "about.html": { section: "About HONVAX", parent: "about.html", links: [["Industries", "industries.html"], ["How we work", "services.html#how-we-work"], ["Send Your RFQ", "send-your-rfq.html"]] },
     "send-your-rfq.html": { section: "Send Your RFQ", parent: "send-your-rfq.html", links: [["What we support", "industries.html"], ["Products & Equipment", "products-equipment.html"], ["How we work", "services.html#how-we-work"]] }
   };
