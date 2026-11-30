@@ -1,0 +1,82 @@
+name: HONVAX IndexNow
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Submit updated public URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error
+          import xml.etree.ElementTree as ET
+          host = 'www.honvax.com'
+          base = 'https://' + host + '/'
+          key = '88b4ecb551484dad8752e87ac953bda7'
+          key_url = base + key + '.txt'
+          def fetch(url):
+              with urllib.request.urlopen(url, timeout=30) as r:
+                  return r.read()
+          if fetch(key_url).decode().strip() != key:
+              raise SystemExit('Public IndexNow key file does not match')
+          root = ET.fromstring(fetch(base + 'sitemap.xml'))
+          urls = {e.text.strip() for e in root.findall('.//{*}loc') if e.text and urllib.parse.urlsplit(e.text.strip()).netloc == host and urllib.parse.urlsplit(e.text.strip()).scheme == 'https'}
+          if not urls:
+              raise SystemExit('No public URLs found in sitemap')
+          def api(path):
+              req = urllib.request.Request('https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + path, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+          if os.environ['EVENT_NAME'] != 'workflow_dispatch':
+              current = api('/actions/runs/' + os.environ['RUN_ID'])
+              previous = api('/actions/workflows/' + str(current['workflow_id']) + '/runs?branch=main&status=success&per_page=100')['workflow_runs']
+              old = next((r for r in previous if r['run_number'] < current['run_number'] and r['head_sha'] != os.environ['HEAD_SHA']), None)
+              if old:
+                  comparison = api('/compare/' + old['head_sha'] + '...' + os.environ['HEAD_SHA'])
+                  files = comparison.get('files', [])
+                  if len(files) < 300:
+                      changed = set()
+                      for f in files:
+                          for path in (f['filename'], f.get('previous_filename', '')):
+                              if not path or path.startswith('.'):
+                                  continue
+                              if path.endswith(('.html', '.pdf')) and path not in ('404.html', 'googlecd08633c6717c511.html'):
+                                  url = base + urllib.parse.quote(path, safe='/')
+                                  if path == 'index.html': url = base
+                                  if url in urls or f['status'] in ('removed', 'renamed'):
+                                      changed.add(url)
+                              elif path.startswith('assets/') or path == 'equipment.json':
+                                  # Shared resources may affect multiple pages.
+                                  changed.update(urls)
+                      urls = changed
+          if not urls:
+              print('No relevant public URL changes; nothing to submit.')
+              raise SystemExit(0)
+          payload = {'host': host, 'key': key, 'keyLocation': key_url, 'urlList': sorted(urls)}
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
+          try:
+              with urllib.request.urlopen(req, timeout=45) as response:
+                  print('IndexNow HTTP', response.status, '| URLs:', len(urls))
+                  if response.status not in (200, 202): raise SystemExit('Unexpected response')
+          except urllib.error.HTTPError as exc:
+              print('IndexNow HTTP', exc.code, exc.read().decode(errors='replace'))
+              raise SystemExit(1)
+          PY
