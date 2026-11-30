@@ -37,15 +37,15 @@
       text: "Focused supply categories where China has mature manufacturing capability and importing can make technical and commercial sense.",
       links: [
         ["Power & Energy", "Grid, electrical and renewable-energy supply", "power-energy.html"],
-        ["Water & Municipal", "Pipes, valves, meters, pumps and network equipment", "water-municipal.html"],
+        ["Water & Municipal", "Valves, meters, pumps and water equipment", "water-municipal.html"],
         ["Mining & Industrial", "Wear parts, screening products and industrial components", "mining-industrial.html"],
-        ["Infrastructure & Construction", "Steel, pipework, fasteners and fabricated items", "infrastructure-construction.html"]
+        ["Infrastructure & Construction", "Selected engineering and architectural materials", "infrastructure-construction.html"]
       ]
     },
     "services.html": {
       eyebrow: "OUR SERVICES",
-      title: "Support built around the RFQ",
-      text: "HONVAX can support the sourcing process from the initial requirement review through supplier development, quality control and delivery coordination.",
+      title: "Product supply, sourcing and product range development",
+      text: "Explore product supply, professional procurement and long-term product range development.",
       links: [
         ["Requirement Review", "RFQs, BOQs, drawings and specifications", "requirement-review.html"],
         ["China Supplier Sourcing", "RFQ-specific manufacturer identification", "china-supplier-sourcing.html"],
@@ -58,12 +58,12 @@
       title: "Real supply categories",
       text: "Explore selected equipment and engineering supply areas, then send the exact requirement for availability and technical confirmation.",
       links: [
-        ["Used Equipment", "Available excavators and changing SANY inventory", "used-equipment.html"],
+        ["Used Equipment", "Selected used machinery and actual equipment photographs", "used-equipment.html"],
         ["Pumps & Water Equipment", "Split-case, vertical-turbine, slurry and dewatering pumps", "pumps-water-equipment.html"],
-        ["Industrial Generators", "Generator sets and project control packages", "generators.html"],
-        ["Pipes, Valves & Project Materials", "Pipework, valves and fabricated materials", "infrastructure-supplies.html"],
-        ["Wear Parts & Components", "Screening media, machine parts and attachments", "product-catalogue.html#wear-parts"],
-        ["Grid & Cable Accessories", "Line hardware, insulators and terminations", "product-catalogue.html#power-accessories"]
+        ["Electrical & Energy Equipment", "Electrical components and generator packages", "products-equipment.html#electrical"],
+        ["Valves & Flow Control", "Waterworks and industrial valves", "products-equipment.html#valves"],
+        ["Engineering & Mining Tyres", "Earthmoving and mining tyres", "products-equipment.html#tyres"],
+        ["Architectural Materials & Tents", "Decorative finishes and modular structures", "products-equipment.html#decorative"]
       ]
     }
   };
