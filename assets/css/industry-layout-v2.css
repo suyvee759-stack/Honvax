@@ -1,0 +1,26 @@
+/* HONVAX industry layout refinement, 2026-11-30. Scoped to industry heroes and industry navigation. */
+.industry-page .industry-hero-v2 {position:relative;overflow:hidden;background:#1E466B;color:#DCE8F2;}
+.industry-page .industry-hero-v2 > .wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0;align-items:stretch;min-height:560px;width:min(100% - 64px,1320px);}
+.industry-page .industry-hero-copy {position:relative;z-index:3;min-width:0;min-height:0;padding:48px 16px 48px 0;justify-content:center;}
+.industry-page .industry-number {margin-bottom:24px;}
+.industry-page .industry-hero-copy .section-label {color:#9DDCF2!important;margin:0 0 18px;}
+.industry-page .industry-hero-copy h1 {font-size:clamp(38px,4.1vw,58px);line-height:1.08;letter-spacing:-.035em;max-width:none;width:auto;margin:0 0 22px;color:#F0F5FA;text-wrap:balance;}
+.industry-page .industry-hero-copy .lead {max-width:54ch;font-size:16px;line-height:1.65;color:#DCE8F2;}
+.industry-page .industry-hero-actions {margin-top:25px;gap:22px;flex-wrap:wrap;}
+.industry-page .industry-hero-visual {position:relative;min-width:0;width:100%;height:auto;align-self:stretch;margin:0;padding:0;opacity:1;overflow:hidden;}
+.industry-page .industry-hero-visual img {position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;object-fit:cover;border-radius:0;box-shadow:none;}
+.industry-page .industry-hero-visual::after {inset:0;border-radius:0;background:linear-gradient(90deg,#1E466B 0%,rgba(30,70,107,.65) 12%,rgba(30,70,107,.16) 36%,transparent 67%),linear-gradient(0deg,rgba(30,70,107,.44),transparent 34%);pointer-events:none;}
+.industry-page .industry-visual-note {right:18px;bottom:18px;color:#F0F5FA;}
+body.industry-power .industry-hero-visual img {object-position:60% 52%;}
+body.industry-water .industry-hero-visual img {object-position:64% 53%;}
+body.industry-mining .industry-hero-visual img {object-position:61% 55%;}
+body.industry-infrastructure .industry-hero-visual img {object-position:60% 52%;}
+/* The four industry preview entries only; other navigation menus unchanged. */
+.nav-preview-links:has(>a[href="power-energy.html"]) {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;}
+.nav-preview-links:has(>a[href="power-energy.html"]) > a {display:grid;grid-template-columns:30px minmax(0,1fr) 22px;grid-template-rows:auto 1fr;gap:6px 12px;min-height:112px;padding:18px 16px;align-items:start;}
+.nav-preview-links:has(>a[href="power-energy.html"]) > a strong {grid-column:2;grid-row:1;line-height:1.35;}
+.nav-preview-links:has(>a[href="power-energy.html"]) > a span {grid-column:2;grid-row:2;line-height:1.5;}
+.nav-preview-links:has(>a[href="power-energy.html"]) > a small {grid-column:1;grid-row:1/3;}
+.nav-preview-links:has(>a[href="power-energy.html"]) > a b {grid-column:3;grid-row:1/3;align-self:center;}
+@media(min-width:781px) and (max-width:1050px){.industry-page .industry-hero-v2 > .wrap{width:calc(100% - 40px);min-height:560px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.industry-page .industry-hero-copy h1{font-size:clamp(35px,4.5vw,45px)}.industry-page .industry-hero-copy{padding:36px 14px 36px 0}}
+@media(max-width:780px){.industry-page .industry-hero-v2 > .wrap{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;width:100%;}.industry-page .industry-hero-copy{padding:34px 24px 24px;min-height:0;}.industry-page .industry-number{margin-bottom:16px;}.industry-page .industry-hero-copy h1{font-size:clamp(32px,7.5vw,44px);text-wrap:initial;}.industry-page .industry-hero-copy .lead{max-width:60ch;}.industry-page .industry-hero-actions{margin-top:20px;gap:16px;}.industry-page .industry-hero-visual{position:relative;inset:auto;height:clamp(200px,50vw,300px);}.industry-page .industry-hero-visual::after{background:linear-gradient(180deg,#1E466B,transparent 48%);}.industry-page .industry-visual-note{display:block;font-size:9px;}}
