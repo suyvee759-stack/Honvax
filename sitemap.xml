@@ -1,27 +1,107 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.honvax.com/about.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/china-supplier-sourcing.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/generators.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/industries.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/infrastructure-construction.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/infrastructure-supplies.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/mining-industrial.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/power-energy.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/privacy.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/product-catalogue.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/products-equipment.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/pumps-water-equipment.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/requirement-review.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/send-your-rfq.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/services.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/supply-execution.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/technical-commercial-comparison.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/terms.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/used-equipment.html</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://www.honvax.com/water-municipal.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://www.honvax.com/valves-flow-control.html</loc></url>
-  <url><loc>https://www.honvax.com/architectural-materials-tents.html</loc></url>
-<url><loc>https://www.honvax.com/agricultural-machinery.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url>
+    <loc>https://www.honvax.com/about.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/china-supplier-sourcing.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/generators.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/industries.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/infrastructure-construction.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/infrastructure-supplies.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/mining-industrial.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/power-energy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/privacy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/product-catalogue.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/products-equipment.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/pumps-water-equipment.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/requirement-review.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/send-your-rfq.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/services.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/supply-execution.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/technical-commercial-comparison.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/terms.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/used-equipment.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/water-municipal.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/valves-flow-control.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/architectural-materials-tents.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/agricultural-machinery.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/china-procurement-services.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.honvax.com/service-enquiry.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
 </urlset>
