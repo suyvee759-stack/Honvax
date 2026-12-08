@@ -12,3 +12,15 @@
 
 .services-v4 .service-value-map>div{grid-template-columns:1fr;padding:21px 24px;gap:6px}.services-v4 .service-value-map strong{grid-column:1}.home-page .network-actions{flex-wrap:wrap}.hv-editorial[id],.hv-detail-hero[id],#service-form{scroll-margin-top:90px}.hv-detail-hero .eyebrow{color:#284b63}.hv-detail-hero .hv-link{display:inline-block}.hv-service-form .form-status{overflow-wrap:anywhere}.site-header nav .nav-product:hover{text-decoration:underline}.services-v4 .service-hub-copy .service-hub-text-link{white-space:normal}
 @media(max-width:780px){.services-v4 .service-value-map>div{padding:18px}.home-page .network-actions{gap:12px}.hv-hero-secondary{padding:12px 15px}}
+
+/* 2026-12-08 navigation correction: text-only entries, no reserved icon columns. */
+.site-header .nav-preview-inner{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(20px,3vw,48px);padding-block:24px;max-height:calc(100vh - 90px);overflow-y:auto;overflow-x:hidden}
+.site-header .nav-preview-intro{min-width:0;padding-right:clamp(16px,2vw,30px)}
+.site-header .nav-preview-links{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;align-items:stretch}
+.site-header .nav-preview-links > a,.site-header .nav-preview-links:has(>a[href="power-energy.html"]) > a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;min-width:0;min-height:0;padding:16px!important;white-space:normal}
+.site-header .nav-preview-links > a strong,.site-header .nav-preview-links > a span{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.site-header .nav-preview-links > a strong{font-size:16px;font-weight:700}
+.site-header .nav-preview-links > a span{font-size:13px;color:#45627a}
+.site-header .nav-preview-links > a small,.site-header .nav-preview-links > a b{display:none}
+@media(min-width:781px){.site-header .nav-wrap{width:min(calc(100% - 32px),1320px);gap:16px}.site-header .nav-wrap .brand{flex-shrink:0}.site-header nav{min-width:0}.site-header nav ul{flex-wrap:wrap;justify-content:flex-end;gap:8px clamp(9px,1.1vw,20px)}.site-header nav a{font-size:clamp(12px,1.15vw,14px);white-space:nowrap}.site-header nav .nav-cta{display:inline-block;padding:10px 12px}}
+@media(min-width:781px) and (max-width:1050px){.site-header .nav-preview-inner{grid-template-columns:minmax(0,1fr);gap:16px}.site-header .nav-preview-intro{border-right:0;border-bottom:1px solid #d8d5cb;padding:0 0 12px}.site-header .nav-preview-intro h2,.site-header .nav-preview-intro span{max-width:none}}
