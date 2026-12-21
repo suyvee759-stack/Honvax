@@ -47,9 +47,9 @@ output = ROOT / 'dist'
 output.mkdir(exist_ok=True)
 for path in ROOT.glob('*.html'):
     shutil.copy2(path, output / path.name)
-for name in ('assets',):
+for name in ('assets', 'catalogues'):
     shutil.copytree(ROOT / name, output / name, dirs_exist_ok=True)
-for name in ('robots.txt', 'sitemap.xml', 'equipment.json', '_redirects'):
+for name in ('robots.txt', 'sitemap.xml', 'equipment.json', '_redirects', 'CNAME', '88b4ecb551484dad8752e87ac953bda7.txt'):
     if (ROOT / name).exists():
         shutil.copy2(ROOT / name, output / name)
 print('Validated and staged {} HTML pages.'.format(len(pages)))
