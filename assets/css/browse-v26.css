@@ -1,0 +1,27 @@
+/* Reuse the existing site typography and colour palette. */
+html{scroll-padding-top:94px}
+.catalog-page #catalogList[hidden],.catalog-page #product-overviews[hidden],.catalog-page .catalog-note[hidden]{display:none!important}
+.catalog-page #catalogues{padding:26px 0 12px}
+.catalog-page #product-overviews{padding-top:36px}
+.catalog-page .catalog-hero{padding-bottom:38px}
+.catalog-page #catalogues .catalog-search{order:-1;width:100%;min-width:0;padding:14px 16px;font-size:16px}
+.catalog-page #catalogues .catalog-tabs{display:flex;flex-wrap:wrap;max-width:100%}
+.catalog-page #catalogues .catalog-tab{min-height:40px}
+.catalog-page #resultCount:empty{display:none}
+.catalog-page #resultCount{margin:0 0 18px;font-weight:600}
+.catalog-page .catalog-link-row{flex-wrap:wrap}
+.range-links{display:flex;flex-wrap:wrap;margin:0 0 24px}
+.range-links .text-link{display:block;margin:0 24px 12px 0;padding:7px 0;font-weight:650;max-width:100%;white-space:normal}
+.service-value-map strong a{color:inherit;display:block}
+.service-value-map strong a:hover,.service-value-map strong a:focus{text-decoration:underline}
+.home-page .home-services article{display:flex;flex-direction:column;align-items:flex-start}
+.home-page .home-services .text-link{margin-top:auto}
+@supports not (inset:0){
+@media(min-width:781px){.site-header nav li+li{margin-left:clamp(9px,1.1vw,20px)}}
+.catalog-tools>*{margin-bottom:12px}.catalog-tab,.catalog-link{margin:0 7px 7px 0}
+.home-page .network-actions a+a,.home-page .home-cta-actions a+a,.hv-actions a+a{margin-left:15px}
+.honvax-whatsapp span{margin-left:8px}
+}
+@media(max-width:780px){html{scroll-padding-top:78px}.catalog-page #catalogues .catalog-tab{font-size:13px;padding:7px 10px}.range-links{display:grid;grid-template-columns:100%}.range-links .text-link{justify-self:start}}
+
+@supports not (inset:0){.home-page .network-background,.home-page .network-grid{top:0;left:0;bottom:0;right:0}}
