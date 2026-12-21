@@ -1,0 +1,12 @@
+.structure-row{display:grid;grid-template-columns:43% 1fr;grid-gap:5%;align-items:center;padding:34px 0;border-top:1px solid #d7e1ea}
+.structure-row img{display:block;width:100%;height:auto;border-radius:7px}
+.structure-row h3,.structure-options h3{color:#173d5f;font-size:clamp(22px,2.1vw,30px);line-height:1.2;margin:0 0 14px;letter-spacing:-.02em}
+.structure-row p,.structure-options p{color:#465d71;line-height:1.65;margin:0 0 14px}
+.structure-row a{display:inline-block;color:#075d89;font-weight:700;padding:9px 0}
+.structure-row a:hover{text-decoration:underline}
+.structure-options{padding:26px 0 0;border-top:1px solid #d7e1ea}
+@media(max-width:780px){.structure-row{grid-template-columns:100%;grid-gap:21px;padding:26px 0}.structure-row img{max-width:520px}}
+@supports not (inset:0){.product-intro-actions a{margin:6px 20px 0 0}.honvax-whatsapp span{margin-left:8px}
+@media(min-width:781px){.site-header nav li+li{margin-left:clamp(9px,1.1vw,20px)}}}
+body.honvax-category-page .hx-intro .product-intro-actions a.text-link{color:white!important;border-color:#c7dfef}
+@supports not (inset:0){.page-breadcrumb > * + *{margin-left:8px}}
