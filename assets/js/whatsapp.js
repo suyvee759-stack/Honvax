@@ -1,5 +1,5 @@
 (() => {
-  const phone = "27836113707";
+  const phone = "27836113703";
   const message = "Hi, I would like to know more about HONVAX's products and sourcing services.";
   const link = document.createElement("a");
   link.className = "honvax-whatsapp";

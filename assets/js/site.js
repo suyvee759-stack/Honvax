@@ -44,21 +44,18 @@
       ]
     },
     "services.html": {
-      eyebrow: "OUR SERVICES",
-      title: "Product supply, sourcing and product range development",
-      text: "Explore product supply, professional procurement and long-term product range development.",
-      links: [
-        ["Independent Procurement Services", "Supplier checks, price reviews and ongoing support", "china-procurement-services.html"],
-        ["Requirement Review", "RFQs, BOQs, drawings and specifications", "requirement-review.html"],
-        ["China Supplier Sourcing", "RFQ-specific manufacturer identification", "china-supplier-sourcing.html"],
-        ["Technical & Commercial Comparison", "Compliance, lead time, terms and landed cost", "technical-commercial-comparison.html"],
-        ["Supply Execution", "Quality, documentation, export and delivery", "supply-execution.html"]
+      eyebrow:"SERVICES",title:"Procurement and product development",
+      text:"Choose a service or see how a purchasing project works.",
+      links:[
+        ["China Procurement Services","Supplier checks, inspection and order support","china-procurement-services.html"],
+        ["Product Range Development","New products, private labels and local manufacturing","services.html#product-development"],
+        ["How We Work","From requirements to delivery","services.html#how-we-work"]
       ]
     },
     "products-equipment.html": {
       eyebrow: "PRODUCTS & EQUIPMENT",
-      title: "Real supply categories",
-      text: "Explore selected equipment and engineering supply areas, then send the exact requirement for availability and technical confirmation.",
+      title: "Products and equipment",
+      text: "Browse by category or search the product centre for a specific item.",
       links: [
         ["Construction Machinery & Attachments", "New and used equipment, attachments and replacement parts.", "construction-machinery.html"],
         ["Pumps & Water Equipment", "Water supply, borehole, sewage and industrial pumps.", "pumps-water-equipment.html"],
@@ -160,15 +157,15 @@
     "industries.html": { section: "Industries", parent: "industries.html", links: [["Services", "services.html"], ["Products & Equipment", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "power-energy.html": { section: "Power & Energy", parent: "industries.html", parentLabel: "Industries", links: [["Related products", "generators.html"], ["How we work", "services.html#how-we-work"], ["Product Enquiry", "send-your-rfq.html"]] },
     "water-municipal.html": { section: "Water & Municipal", parent: "industries.html", parentLabel: "Industries", links: [["Related products", "infrastructure-supplies.html"], ["How we work", "services.html#how-we-work"], ["Product Enquiry", "send-your-rfq.html"]] },
-    "mining-industrial.html": { section: "Mining & Industrial", parent: "industries.html", parentLabel: "Industries", links: [["Used equipment", "used-equipment.html"], ["Product catalogue", "product-catalogue.html"], ["Product Enquiry", "send-your-rfq.html"]] },
-    "infrastructure-construction.html": { section: "Infrastructure & Construction", parent: "industries.html", parentLabel: "Industries", links: [["Infrastructure supplies", "infrastructure-supplies.html"], ["Product catalogue", "product-catalogue.html"], ["Product Enquiry", "send-your-rfq.html"]] },
+    "mining-industrial.html": { section: "Mining & Industrial", parent: "industries.html", parentLabel: "Industries", links: [["Used equipment", "used-equipment.html"], ["Search products", "products-equipment.html#catalogues"], ["Product Enquiry", "send-your-rfq.html"]] },
+    "infrastructure-construction.html": { section: "Infrastructure & Construction", parent: "industries.html", parentLabel: "Industries", links: [["Infrastructure supplies", "infrastructure-supplies.html"], ["Search products", "products-equipment.html#catalogues"], ["Product Enquiry", "send-your-rfq.html"]] },
     "services.html": { section: "Services & Process", parent: "services.html", links: [["Industries", "industries.html"], ["Products & Equipment", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "china-procurement-services.html": { section: "Independent China Procurement Services", parent: "services.html", parentLabel: "Services", links: [["Service Enquiry", "service-enquiry.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "requirement-review.html": { section: "Requirement Review", parent: "services.html", parentLabel: "Services", links: [["Supplier sourcing", "china-supplier-sourcing.html"], ["Complete process", "services.html#how-we-work"], ["Product Enquiry", "send-your-rfq.html"]] },
     "china-supplier-sourcing.html": { section: "China Supplier Sourcing", parent: "services.html", parentLabel: "Services", links: [["Requirement review", "requirement-review.html"], ["Comparison", "technical-commercial-comparison.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "technical-commercial-comparison.html": { section: "Technical & Commercial Comparison", parent: "services.html", parentLabel: "Services", links: [["Supplier sourcing", "china-supplier-sourcing.html"], ["Supply execution", "supply-execution.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "supply-execution.html": { section: "Supply Execution", parent: "services.html", parentLabel: "Services", links: [["Complete process", "services.html#how-we-work"], ["Products & Equipment", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
-    "products-equipment.html": { section: "Products & Equipment", parent: "products-equipment.html", links: [["Used equipment", "used-equipment.html"], ["Product catalogue", "product-catalogue.html"], ["Product Enquiry", "send-your-rfq.html"]] },
+    "products-equipment.html": { section: "Products & Equipment", parent: "products-equipment.html", links: [["Product categories", "#product-overviews"], ["Search products", "products-equipment.html#catalogues"], ["Product Enquiry", "send-your-rfq.html"]] },
     "used-equipment.html": { section: "Used Equipment", "parent": "construction-machinery.html", "parentLabel": "Construction Machinery & Attachments", links: [["Mining & Industrial", "mining-industrial.html"], ["All products", "products-equipment.html"], ["Send Your RFQ", "send-your-rfq.html?subject=Used%20equipment%20request"]] },
     "infrastructure-supplies.html": { section: "Infrastructure Supplies", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Infrastructure industry", "infrastructure-construction.html"], ["Water industry", "water-municipal.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "generators.html": { section: "Power & Generators", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Power & Energy", "power-energy.html"], ["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
