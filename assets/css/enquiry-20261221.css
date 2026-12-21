@@ -1,0 +1,10 @@
+/* Enquiry form only. */
+.hv-service-form{gap:12px}
+.hv-service-options{border:1px solid #d1d6d8;border-radius:8px;padding:12px;min-width:0;margin:0}
+.hv-service-options legend{font-size:15px;font-weight:700;padding:0 5px}
+.hv-service-options{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+.hv-service-options .field-help{grid-column:1/-1;margin:0 0 3px}
+.hv-service-options .hv-check{margin:0;padding:5px 0;align-items:flex-start}
+.hv-service-options .hv-check input{flex:0 0 auto}
+.hv-service-options .hv-highlight{background:#f3ead7;border-radius:4px}
+@media(max-width:640px){.hv-service-options{grid-template-columns:1fr}}
