@@ -33,13 +33,14 @@
   const previewContent = {
     "industries.html": {
       eyebrow: "CORE INDUSTRIES",
-      title: "Engineering and industrial supply",
+      title: "Engineering, industrial and agricultural supply",
       text: "Focused supply categories where China has mature manufacturing capability and importing can make technical and commercial sense.",
       links: [
         ["Power & Energy", "Grid, electrical and renewable-energy supply", "power-energy.html"],
         ["Water & Municipal", "Valves, meters, pumps and water equipment", "water-municipal.html"],
         ["Mining & Industrial", "Wear parts, screening products and industrial components", "mining-industrial.html"],
-        ["Infrastructure & Construction", "Selected engineering and architectural materials", "infrastructure-construction.html"]
+        ["Infrastructure & Construction", "Selected engineering and architectural materials", "infrastructure-construction.html"],
+        ["Agriculture", "Agricultural machinery, irrigation and crop processing", "agriculture.html"]
       ]
     },
     "services.html": {
@@ -58,13 +59,16 @@
       title: "Real supply categories",
       text: "Explore selected equipment and engineering supply areas, then send the exact requirement for availability and technical confirmation.",
       links: [
-        ["Used Construction Machinery", "Selected used machinery and actual equipment photographs", "used-equipment.html"],
-        ["Pumps & Water Equipment", "Split-case, vertical-turbine, slurry and dewatering pumps", "pumps-water-equipment.html"],
-        ["Electrical & Energy Equipment", "Electrical components and generator packages", "products-equipment.html#electrical"],
-        ["Valves & Flow Control", "Waterworks and industrial valves", "valves-flow-control.html"],
-        ["Engineering & Mining Tyres", "Earthmoving and mining tyres", "products-equipment.html#tyres"],
-        ["Architectural Materials & Tents", "Decorative finishes and modular structures", "architectural-materials-tents.html"],
-        ["Agricultural Machinery & Equipment", "Selected agricultural equipment and parts", "agricultural-machinery.html"]
+        ["Construction Machinery & Attachments", "New and used equipment, attachments and replacement parts.", "construction-machinery.html"],
+        ["Pumps & Water Equipment", "Water supply, borehole, sewage and industrial pumps.", "pumps-water-equipment.html"],
+        ["Electrical & Energy Equipment", "Electrical protection, switching, control components and generator packages.", "products-equipment.html#electrical"],
+        ["Valves & Flow Control", "Industrial, waterworks and flow control valves.", "valves-flow-control.html"],
+        ["Mining & Earthmoving Tyres and Spare Parts", "Tyres, rims and selected mining equipment spare parts, including BELAZ, by part number.", "mining-tyres-parts.html"],
+        ["Architectural Materials", "Selected decorative and functional building materials.", "architectural-materials-tents.html"],
+        ["Agricultural Machinery & Equipment", "Tractors, implements, planting, harvesting and replacement parts.", "agricultural-machinery.html"],
+        ["Prefabricated Buildings & Tent Structures", "Modular accommodation, space capsules, industrial shelters and event structures.", "prefabricated-buildings-tents.html"],
+        ["Industrial Production Equipment & Production Lines", "Equipment for local manufacturing, processing and selected resource recovery.", "industrial-production-equipment.html"],
+        ["Industrial Components & Spare Parts", "Hydraulic systems, wear parts, screening and mechanical components.", "industrial-components.html"]
       ]
     }
   };
@@ -100,7 +104,7 @@
         <div class="nav-preview-links">
           ${data.links.map(([title, text, href], index) => `
             <a href="${href}">
-              <small>0${index + 1}</small>
+              <small>${String(index + 1).padStart(2, "0")}</small>
               <strong>${title}</strong>
               <span>${text}</span>
               <b aria-hidden="true">→</b>

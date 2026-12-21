@@ -33,13 +33,14 @@
   const previewContent = {
     "industries.html": {
       eyebrow: "CORE INDUSTRIES",
-      title: "Engineering and industrial supply",
+      title: "Engineering, industrial and agricultural supply",
       text: "Focused supply categories where China has mature manufacturing capability and importing can make technical and commercial sense.",
       links: [
         ["Power & Energy", "Grid, electrical and renewable-energy supply", "power-energy.html"],
         ["Water & Municipal", "Valves, meters, pumps and water equipment", "water-municipal.html"],
         ["Mining & Industrial", "Wear parts, screening products and industrial components", "mining-industrial.html"],
-        ["Infrastructure & Construction", "Selected engineering and architectural materials", "infrastructure-construction.html"]
+        ["Infrastructure & Construction", "Selected engineering and architectural materials", "infrastructure-construction.html"],
+        ["Agriculture", "Agricultural machinery, irrigation and crop processing", "agriculture.html"]
       ]
     },
     "services.html": {
@@ -59,13 +60,16 @@
       title: "Real supply categories",
       text: "Explore selected equipment and engineering supply areas, then send the exact requirement for availability and technical confirmation.",
       links: [
-        ["Used Construction Machinery", "Selected used machinery and actual equipment photographs", "used-equipment.html"],
-        ["Pumps & Water Equipment", "Split-case, vertical-turbine, slurry and dewatering pumps", "pumps-water-equipment.html"],
-        ["Electrical & Energy Equipment", "Electrical components and generator packages", "products-equipment.html#electrical"],
-        ["Valves & Flow Control", "Waterworks and industrial valves", "valves-flow-control.html"],
-        ["Engineering & Mining Tyres", "Earthmoving and mining tyres", "products-equipment.html#tyres"],
-        ["Architectural Materials & Tents", "Decorative finishes and modular structures", "architectural-materials-tents.html"],
-        ["Agricultural Machinery & Equipment", "Selected agricultural equipment and parts", "agricultural-machinery.html"]
+        ["Construction Machinery & Attachments", "New and used equipment, attachments and replacement parts.", "construction-machinery.html"],
+        ["Pumps & Water Equipment", "Water supply, borehole, sewage and industrial pumps.", "pumps-water-equipment.html"],
+        ["Electrical & Energy Equipment", "Electrical protection, switching, control components and generator packages.", "products-equipment.html#electrical"],
+        ["Valves & Flow Control", "Industrial, waterworks and flow control valves.", "valves-flow-control.html"],
+        ["Mining & Earthmoving Tyres and Spare Parts", "Tyres, rims and selected mining equipment spare parts, including BELAZ, by part number.", "mining-tyres-parts.html"],
+        ["Architectural Materials", "Selected decorative and functional building materials.", "architectural-materials-tents.html"],
+        ["Agricultural Machinery & Equipment", "Tractors, implements, planting, harvesting and replacement parts.", "agricultural-machinery.html"],
+        ["Prefabricated Buildings & Tent Structures", "Modular accommodation, space capsules, industrial shelters and event structures.", "prefabricated-buildings-tents.html"],
+        ["Industrial Production Equipment & Production Lines", "Equipment for local manufacturing, processing and selected resource recovery.", "industrial-production-equipment.html"],
+        ["Industrial Components & Spare Parts", "Hydraulic systems, wear parts, screening and mechanical components.", "industrial-components.html"]
       ]
     }
   };
@@ -101,7 +105,7 @@
         <div class="nav-preview-links">
           ${data.links.map(([title, text, href], index) => `
             <a href="${href}">
-              <small>0${index + 1}</small>
+              <small>${String(index + 1).padStart(2, "0")}</small>
               <strong>${title}</strong>
               <span>${text}</span>
               <b aria-hidden="true">→</b>
@@ -149,6 +153,10 @@
   const routeName = window.location.pathname.replace(/\/$/, "").split("/").pop() || "index.html";
   const currentPage = routeName.includes(".") ? routeName : `${routeName}.html`;
   const pageContext = {
+    "agriculture.html": { section: "Agriculture", parent: "industries.html", parentLabel: "Industries", links: [["Agricultural machinery", "agricultural-machinery.html"], ["Pumps", "pumps-water-equipment.html"], ["Product Enquiry", "send-your-rfq.html?product=Agriculture#rfq-form"]] },
+    "mining-tyres-parts.html": { section: "Mining & Earthmoving Tyres and Spare Parts", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Mining & Industrial", "mining-industrial.html"], ["Product Enquiry", "send-your-rfq.html?product=Mining%20equipment%20spare%20parts#rfq-form"]] },
+    "prefabricated-buildings-tents.html": { section: "Prefabricated Buildings & Tent Structures", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Modular buildings", "prefabricated-buildings.html"], ["Tent structures", "tent-structures.html"]] },
+    "industrial-components.html": { section: "Industrial Components & Spare Parts", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Hydraulic systems", "hydraulic-systems.html"], ["Engineering parts", "product-catalogue.html#wear-parts"]] },
     "industries.html": { section: "Industries", parent: "industries.html", links: [["Services", "services.html"], ["Products & Equipment", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "power-energy.html": { section: "Power & Energy", parent: "industries.html", parentLabel: "Industries", links: [["Related products", "generators.html"], ["How we work", "services.html#how-we-work"], ["Product Enquiry", "send-your-rfq.html"]] },
     "water-municipal.html": { section: "Water & Municipal", parent: "industries.html", parentLabel: "Industries", links: [["Related products", "infrastructure-supplies.html"], ["How we work", "services.html#how-we-work"], ["Product Enquiry", "send-your-rfq.html"]] },
@@ -161,19 +169,27 @@
     "technical-commercial-comparison.html": { section: "Technical & Commercial Comparison", parent: "services.html", parentLabel: "Services", links: [["Supplier sourcing", "china-supplier-sourcing.html"], ["Supply execution", "supply-execution.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "supply-execution.html": { section: "Supply Execution", parent: "services.html", parentLabel: "Services", links: [["Complete process", "services.html#how-we-work"], ["Products & Equipment", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "products-equipment.html": { section: "Products & Equipment", parent: "products-equipment.html", links: [["Used equipment", "used-equipment.html"], ["Product catalogue", "product-catalogue.html"], ["Product Enquiry", "send-your-rfq.html"]] },
-    "used-equipment.html": { section: "Used Equipment", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Mining & Industrial", "mining-industrial.html"], ["All products", "products-equipment.html"], ["Send Your RFQ", "send-your-rfq.html?subject=Used%20equipment%20request"]] },
+    "used-equipment.html": { section: "Used Equipment", "parent": "construction-machinery.html", "parentLabel": "Construction Machinery & Attachments", links: [["Mining & Industrial", "mining-industrial.html"], ["All products", "products-equipment.html"], ["Send Your RFQ", "send-your-rfq.html?subject=Used%20equipment%20request"]] },
     "infrastructure-supplies.html": { section: "Infrastructure Supplies", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Infrastructure industry", "infrastructure-construction.html"], ["Water industry", "water-municipal.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "generators.html": { section: "Power & Generators", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Power & Energy", "power-energy.html"], ["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "product-catalogue.html": { section: "Parts & Accessories", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html"]] },
     "pumps-water-equipment.html": { section: "Pumps & Water Equipment", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Water & Municipal", "water-municipal.html"], ["Send Your RFQ", "send-your-rfq.html?subject=Pump%20enquiry"]] },
     "valves-flow-control.html": { section: "Valves & Flow Control", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["All products", "products-equipment.html#valves"], ["Send Your RFQ", "send-your-rfq.html?subject=Valve%20enquiry"]] },
-    "architectural-materials-tents.html": { section: "Architectural Materials & Tents", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["All products", "products-equipment.html#decorative"], ["Send Your RFQ", "send-your-rfq.html?subject=Architectural%20materials%20or%20tent%20enquiry"]] },
+    "architectural-materials-tents.html": { section: "Architectural Materials", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["All products", "products-equipment.html#decorative"], ["Send Your RFQ", "send-your-rfq.html?subject=Architectural%20materials"]] },
     "agricultural-machinery.html": { section: "Agricultural Machinery & Equipment", parent: "products-equipment.html", parentLabel: "Products & Equipment", links: [["Pumps", "pumps-water-equipment.html"], ["Send Your RFQ", "send-your-rfq.html?product=Agricultural%20equipment#rfq-form"]] },
+    "tent-structures.html": {"section": "Tent Structures", "parent": "prefabricated-buildings-tents.html", "parentLabel": "Buildings & Tent Structures", "links": [["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html?product=Tent%20Structures#rfq-form"]]},
+    "prefabricated-buildings.html": {"section": "Prefabricated Buildings & Modular Cabins", "parent": "prefabricated-buildings-tents.html", "parentLabel": "Buildings & Tent Structures", "links": [["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html?product=Prefabricated%20Buildings%20%26%20Modular%20Cabins#rfq-form"]]},
+    "construction-machinery.html": {"section": "Construction Machinery & Attachments", "parent": "products-equipment.html", "parentLabel": "Products & Equipment", "links": [["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html?product=Construction%20Machinery%20%26%20Attachments#rfq-form"]]},
+    "industrial-production-equipment.html": {"section": "Industrial Production Equipment & Production Lines", "parent": "products-equipment.html", "parentLabel": "Products & Equipment", "links": [["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html?product=Industrial%20Production%20Equipment%20%26%20Production%20Lines#rfq-form"]]},
+    "hydraulic-systems.html": {"section": "Hydraulic Systems & Components", "parent": "industrial-components.html", "parentLabel": "Industrial Components & Spare Parts", "links": [["All products", "products-equipment.html"], ["Product Enquiry", "send-your-rfq.html?product=Hydraulic%20Systems%20%26%20Components#rfq-form"]]},
     "about.html": { section: "About HONVAX", parent: "about.html", links: [["Industries", "industries.html"], ["How we work", "services.html#how-we-work"], ["Product Enquiry", "send-your-rfq.html"]] },
     "send-your-rfq.html": { section: "Product Enquiry", parent: "send-your-rfq.html", links: [["What we support", "industries.html"], ["Products & Equipment", "products-equipment.html"], ["How we work", "services.html#how-we-work"]] }
   };
 
-  const activeParent = pageContext[currentPage]?.parent || currentPage;
+  let activeParent = pageContext[currentPage]?.parent || currentPage;
+  // Keep the first-level navigation active on nested product detail pages.
+  const parentOfParent = pageContext[activeParent]?.parent;
+  if (parentOfParent && parentOfParent !== activeParent) activeParent = parentOfParent;
   document.querySelectorAll(".site-header nav a[href]").forEach((link) => {
     const href = link.getAttribute("href").split("#")[0].split("?")[0].split("/").pop();
     const active = href === activeParent;
@@ -236,6 +252,15 @@
         if (referringPage.origin === window.location.origin) sourcePage.value = referringPage.pathname;
       } catch (_) { /* Direct visits have no referring page. */ }
     }
+    const attachment = form.elements.namedItem("attachment");
+    const validateAttachment = () => {
+      if (!attachment) return true;
+      const file = attachment.files[0];
+      const valid = !file || /\.(pdf|doc|docx|xls|xlsx|csv|jpg|jpeg|png|zip)$/i.test(file.name);
+      attachment.setCustomValidity(valid ? "" : "Please choose a supported file format, or email the attachment separately.");
+      return valid;
+    };
+    if (attachment) attachment.addEventListener("change", validateAttachment);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = form.querySelector('button[type="submit"]');
@@ -246,6 +271,8 @@
         return;
       }
 
+      if (button.disabled) return;
+      if (!validateAttachment() || !form.reportValidity()) { form.reportValidity(); return; }
       const originalButtonText = button.textContent;
       button.disabled = true;
       form.setAttribute("aria-busy", "true");
@@ -262,7 +289,12 @@
           signal: controller.signal
         });
         if (!response.ok) throw new Error("Submission failed");
+        const result = await response.json();
+        if (result.ok !== true) throw new Error("Submission not confirmed");
+        const savedSource = sourcePage ? sourcePage.value : "";
         form.reset();
+        if (sourcePage) sourcePage.value = savedSource;
+        validateAttachment();
         status.textContent = "Thank you. Your enquiry has been submitted. HONVAX will review the information and contact you about the next step.";
       } catch (error) {
         status.textContent = error.name === "AbortError"
