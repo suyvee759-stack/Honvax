@@ -249,15 +249,6 @@
         if (referringPage.origin === window.location.origin) sourcePage.value = referringPage.pathname;
       } catch (_) { /* Direct visits have no referring page. */ }
     }
-    const attachment = form.elements.namedItem("attachment");
-    const validateAttachment = () => {
-      if (!attachment) return true;
-      const file = attachment.files[0];
-      const valid = !file || /\.(pdf|doc|docx|xls|xlsx|csv|jpg|jpeg|png|zip)$/i.test(file.name);
-      attachment.setCustomValidity(valid ? "" : "Please choose a supported file format, or email the attachment separately.");
-      return valid;
-    };
-    if (attachment) attachment.addEventListener("change", validateAttachment);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = form.querySelector('button[type="submit"]');
@@ -269,7 +260,11 @@
       }
 
       if (button.disabled) return;
-      if (!validateAttachment() || !form.reportValidity()) { form.reportValidity(); return; }
+      if (!form.reportValidity()) return;
+      const enquiryKind = form.dataset.enquiryKind;
+      const enquiryType = form.elements.namedItem("enquiry_type");
+      const successEvent = enquiryKind === "service" ? "service_enquiry_success" :
+        enquiryType && enquiryType.value === "Cooperation" ? "cooperation_enquiry_success" : "product_enquiry_success";
       const originalButtonText = button.textContent;
       button.disabled = true;
       form.setAttribute("aria-busy", "true");
@@ -285,18 +280,22 @@
           headers: { Accept: "application/json" },
           signal: controller.signal
         });
-        if (!response.ok) throw new Error("Submission failed");
+        if (!response.ok) { const error = new Error("Submission failed"); error.status = response.status; throw error; }
         const result = await response.json();
         if (result.ok !== true) throw new Error("Submission not confirmed");
         const savedSource = sourcePage ? sourcePage.value : "";
         form.reset();
         if (sourcePage) sourcePage.value = savedSource;
-        validateAttachment();
-        status.textContent = "Thank you. Your enquiry has been submitted. HONVAX will review the information and contact you about the next step.";
+        status.textContent = "Thank you for your enquiry.";
+        // Only a confirmed provider response constitutes a successful submission.
+        // No form data is passed to analytics.
+        try { if (typeof window.honvaxTrack === "function") window.honvaxTrack(successEvent); } catch (_) {}
       } catch (error) {
         status.textContent = error.name === "AbortError"
           ? "We could not confirm submission. Your details are still here. Please email info@honvax.com if you need to confirm receipt."
-          : "Your enquiry could not be submitted. Your details are still here. Try again, submit without the attachment, or email info@honvax.com.";
+          : error.status === 429
+          ? "Too many submissions. Your details are still here. Please wait and try again, or email info@honvax.com."
+          : "Your enquiry could not be submitted. Your details are still here. Try again, or email info@honvax.com.";
       } finally {
         window.clearTimeout(timeout);
         form.removeAttribute("aria-busy");
