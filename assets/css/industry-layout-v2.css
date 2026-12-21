@@ -29,15 +29,6 @@ body.industry-infrastructure .industry-hero-visual img {object-position:60% 52%;
 @media(min-width:781px){.nav-preview:has(.nav-preview-links > a[href="construction-machinery.html"]){max-height:calc(100vh - 90px);overflow-y:auto}.nav-preview-inner:has(.nav-preview-links > a[href="construction-machinery.html"]){grid-template-columns:minmax(180px,.52fr) minmax(0,1.48fr);gap:30px;padding-top:22px;padding-bottom:22px}.nav-preview-links:has(>a[href="construction-machinery.html"]) > a{min-height:76px;padding:10px 12px;grid-template-columns:23px minmax(0,1fr) 18px;column-gap:8px}.nav-preview-links:has(>a[href="construction-machinery.html"]) > a span{font-size:12px;line-height:1.35}.nav-preview-links:has(>a[href="construction-machinery.html"]) > a strong{line-height:1.25}.nav-preview:has(.nav-preview-links > a[href="power-energy.html"]){max-height:calc(100vh - 90px);overflow-y:auto}}
 .honvax-category-page .card p + p{margin-top:12px}.honvax-category-page .industry-hero-copy h1{overflow-wrap:anywhere}.honvax-category-page .industry-hero-copy .section-label{margin-bottom:18px}.honvax-category-page .industry-hero-visual img{object-position:60% center}
 
-/* 2026-12-21: extend industry hero imagery past the content container to right viewport edge. */
-@media(min-width:1051px){.industry-page .industry-hero-v2 > .wrap > .industry-hero-visual{width:calc(100% + max(32px, (100vw - 1320px)/2));}}
-@media(min-width:781px) and (max-width:1050px){.industry-page .industry-hero-v2 > .wrap > .industry-hero-visual{width:calc(100% + 20px);}}
-
-/* 2026-12-21: preserve complete industry imagery, with no stretching or cropping. */
-@media(min-width:781px){
-body.industry-page:is(.industry-power,.industry-water,.industry-mining,.industry-infrastructure,.industry-agriculture) .industry-hero-v2 .industry-hero-visual img {inset:auto;right:0;top:50%;width:auto;height:auto;max-width:100%;max-height:100%;transform:translateY(-50%);object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent 0%,#000 18%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%);}
-}
-@media(max-width:780px){
-body.industry-page:is(.industry-power,.industry-water,.industry-mining,.industry-infrastructure,.industry-agriculture) .industry-hero-v2 .industry-hero-visual {height:auto;min-height:0;}
-body.industry-page:is(.industry-power,.industry-water,.industry-mining,.industry-infrastructure,.industry-agriculture) .industry-hero-v2 .industry-hero-visual img {position:relative;inset:auto;display:block;width:100%;height:auto;max-width:100%;max-height:none;transform:none;object-fit:contain;object-position:center;}
-}
+/* Preserve original image box and composition; shift it toward the right edge. */
+@media(min-width:1051px){body.industry-page:is(.industry-power,.industry-water,.industry-mining,.industry-infrastructure,.industry-agriculture) .industry-hero-v2 > .wrap > .industry-hero-visual{transform:translateX(calc(max(32px, (100vw - 1320px)/2) - 10px));}}
+@media(min-width:781px) and (max-width:1050px){body.industry-page:is(.industry-power,.industry-water,.industry-mining,.industry-infrastructure,.industry-agriculture) .industry-hero-v2 > .wrap > .industry-hero-visual{transform:translateX(10px);}}
