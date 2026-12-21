@@ -1,0 +1,5 @@
+/* Shared warm background; keep dark heroes, cards, imagery and inputs. */
+:root{--page-warm:#faf9f6;--page-warm-soft:#eceae5}
+body,body.home-page,body.services-v4{background-color:var(--page-warm)}
+.section.soft,.services-page #how-we-work,.requirements-band,.home-page .process-band,.equipment-caution{background:var(--page-warm-soft)}
+.product-supply-section,.services-page #initial-review,.page-context{background:var(--page-warm)}
