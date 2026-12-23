@@ -13,15 +13,76 @@
 <link rel="stylesheet" href="assets/css/site-warm-20261221.css">
 <link rel="stylesheet" href="assets/css/analytics-consent.css?v=20261221-04">
 <script defer src="assets/js/analytics-consent.js?v=20261221-04"></script>
+<style>
+#hvTop:has(.ask button[aria-expanded=true]) .nav-preview{display:none!important}
+#hvTop .nav-wrap{gap:20px;overflow:visible}
+#hvTop nav>ul{gap:clamp(16px,1.8vw,28px)!important;flex-wrap:nowrap;white-space:nowrap}
+#hvTop nav>ul>li>a{font-size:15px!important}
+#hvTop .ask{position:relative}
+#hvTop .ask button{display:flex;align-items:center;justify-content:center;gap:12px;background:#e1f1ed;color:#153e53;font:700 15px/1.2 Arial,sans-serif;border:0;border-radius:6px;padding:13px 18px;cursor:pointer}
+#hvTop .ask button:after{content:"";border:solid currentColor;border-width:0 2px 2px 0;width:6px;height:6px;transform:rotate(45deg) translateY(-2px)}
+#hvTop .ask button[aria-expanded=true]:after{transform:rotate(225deg)}
+#hvTop .ask button:hover,#hvTop .ask button[aria-expanded=true]{background:#fff}
+#hvTop .choices{position:absolute;right:0;top:100%;width:215px;background:white;box-shadow:0 12px 30px #0a263a30;border-radius:6px;padding:6px;z-index:10}
+#hvTop .choices[hidden]{display:none!important}
+#hvTop .choices a{display:block!important;color:#193e56!important;font:700 15px/1.4 Arial,sans-serif!important;padding:13px!important;background:white!important;border-radius:4px}
+#hvTop .choices a:is(:hover,:focus,.active){background:#e1f1ed!important;text-decoration:none}
+#hvTop :focus-visible{outline:3px solid #59c6cb;outline-offset:2px}
+@media(max-width:1030px){
+body.mobile-nav-open #hvTop{z-index:10001!important}
+body.mobile-nav-open #hvTop nav.open{height:calc(100dvh - 100%);max-height:calc(100dvh - 100%)}
+#hvTop .nav-toggle{display:block!important}
+#hvTop nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:var(--navy-deep,#1c4766);padding:10px 20px 20px;max-height:calc(100dvh - 86px);overflow:auto}
+#hvTop nav.open{display:block!important}
+#hvTop nav>ul{display:block!important}
+#hvTop nav>ul>li>a{display:block!important;padding:11px!important}
+#hvTop .nav-preview,#hvTop .has-preview:after{display:none!important}
+#hvTop .ask button{width:100%;margin-top:8px}
+#hvTop .choices{position:static;width:100%;box-shadow:none}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const h=document.querySelector('#hvTop'),n=h.querySelector('nav'),t=h.querySelector('.nav-toggle'),a=h.querySelector('.ask'),b=a.querySelector('button'),p=a.querySelector('.choices'),wide=matchMedia('(min-width:1031px)');
+let pinned=false;
+function show(v){
+ p.hidden=!v;b.setAttribute('aria-expanded',String(v));
+ if(!v)pinned=false;
+ else{h.classList.remove('preview-open');h.querySelector('.nav-preview')?.setAttribute('aria-hidden','true');h.querySelector('.preview-active')?.classList.remove('preview-active');if(!wide.matches)p.scrollIntoView({block:'nearest'})}
+}
+function close(){show(false);if(n.classList.contains('open'))t.click()}
+a.addEventListener('pointerenter',e=>{if(wide.matches&&e.pointerType==='mouse')show(true)});
+a.addEventListener('pointerleave',()=>{if(!pinned&&!p.contains(document.activeElement))show(false)});
+b.onclick=()=>{if(pinned)show(false);else{pinned=true;show(true)}};
+a.addEventListener('focusout',e=>{if(!a.contains(e.relatedTarget))show(false)});
+t.addEventListener('click',()=>{show(false);t.setAttribute('aria-label',n.classList.contains('open')?'Close navigation':'Open navigation')});
+document.addEventListener('click',e=>{if(!h.contains(e.target))close();else if(!a.contains(e.target))show(false)});
+n.querySelectorAll('ul>li>a').forEach(l=>{l.addEventListener('mouseenter',()=>show(false));l.addEventListener('focus',()=>show(false))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!p.hidden){show(false);b.focus()}else if(n.classList.contains('open')){close();t.focus()}}});
+wide.addEventListener('change',close);
+if(document.querySelector('.reading'))n.querySelector('[href="buying-guides.html"]').classList.add('active');
+});
+</script>
 </head><body class="industry-page industry-power">
-<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav-wrap">
-<a aria-label="HONVAX home" class="brand" href="index.html"><span>HONVAX</span></a>
+<a class="skip-link" href="#main">Skip to content</a><header id="hvTop" class="site-header">
+<div class="wrap nav-wrap">
+<a aria-label="HONVAX home" class="brand" href="index.html">HONVAX</a>
 <button aria-expanded="false" aria-label="Open navigation" class="nav-toggle" type="button"><span></span><span></span><span></span></button>
-<nav aria-label="Main navigation"><ul><li><a class="" href="index.html">Home</a></li>
-<li><a class="" href="products-equipment.html">Products &amp; Equipment</a></li><li><a class="active" href="industries.html">Industries</a></li><li><a class="" href="services.html">Services</a></li><li><a class="" href="about.html">About</a></li><li><a href="send-your-rfq.html">Product Enquiry</a></li><li><a href="service-enquiry.html">Service Enquiry</a></li></ul></nav>
-</div></header><main id="main"><section class="industry-hero-v2"><div class="wrap"><div class="industry-hero-copy"><span class="industry-number hero-enter hero-enter-1">01</span><p class="section-label hero-enter hero-enter-1">POWER &amp; ENERGY</p><h1 class="hero-enter hero-enter-2">China sourcing for power and energy.</h1><p class="lead hero-enter hero-enter-3">Selected power, grid, generator and project-energy materials — reviewed against ratings, project specifications, utility requirements and site conditions.</p><div class="industry-hero-actions hero-enter hero-enter-4"><a class="button" href="send-your-rfq.html">Send Your RFQ →</a><a class="text-link" href="#supply-scope">View supply scope</a></div></div><div class="industry-hero-visual"><img alt="Conceptual visualization of power generation and grid infrastructure" height="1000" src="assets/img/industry-power-energy.jpg" width="1600"/></div></div></section><section class="section" id="supply-scope"><div class="wrap"><div class="section-head"><h2>Potential supply categories</h2><p>The list is indicative. Final scope depends on the RFQ and confirmed supplier capability.</p></div><div class="range-links" role="group" aria-label="Related products"><a class="text-link" href="products-equipment.html#electrical">Electrical components →</a><a class="text-link" href="generators.html">Generator packages →</a><a class="text-link" href="industrial-components.html">Industrial parts →</a></div><div class="list-grid"><div><span>✓</span>Line hardware, fittings and accessories</div><div><span>✓</span>Cable accessories and terminations</div><div><span>✓</span>Selected power-system hardware and accessories</div><div><span>✓</span>Industrial diesel generator sets and control packages</div><div><span>✓</span>Selected transformers, switchgear and electrical equipment</div><div><span>✓</span>Fasteners, earthing and project consumables</div></div></div></section><section class="section soft"><div class="wrap"><div class="section-head"><h2>What must be checked</h2><p>Applicable requirements are confirmed from the client and project documents; the website is not a substitute for the specification.</p></div><div class="cards cards-5"><article class="card"><p class="card-kicker">Review</p><h3>Applicable IEC, SANS, utility or project specifications</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Approved-brand and equivalent-product requirements</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Type-test reports and certification</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Fault levels, ratings, environmental and installation conditions</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Local-content or designated-product requirements</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article></div></div></section><section class="section"><div class="wrap"><div class="section-head"><h2>When China sourcing makes sense</h2><p>Commodity or project packages with clear specifications, adequate lead time and sufficient value are the strongest candidates. Utility-approved items, highly project-specific equipment and products requiring local service need earlier compliance review.</p></div><div class="note"><strong>Bid decision principle</strong><p>Proceed only when specification compliance, landed cost, lead time, payment exposure and after-sales responsibility are commercially acceptable together.</p></div></div></section><section class="cta"><div class="wrap cta-inner"><div><h2>Have an RFQ, BOQ or specification?</h2><p>Send the available documents. We will review whether the requirement is suitable for China sourcing and identify the information needed for a reliable quotation.</p></div><a class="button button-light" href="send-your-rfq.html">Send Your RFQ</a></div></section></main><footer class="site-footer"><div class="wrap footer-grid">
+<nav aria-label="Main navigation">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="products-equipment.html">Products</a></li>
+<li><a href="industries.html">Industries</a></li>
+<li><a href="services.html">Services</a></li>
+
+<li><a href="buying-guides.html">Buying Guides</a></li><li><a href="about.html">About</a></li>
+<li class="ask"><button type="button" aria-expanded="false" aria-controls="hvChoices">Enquire Now</button><div class="choices" id="hvChoices" hidden><a href="send-your-rfq.html">Product Enquiry</a><a href="service-enquiry.html">Service Enquiry</a></div></li>
+</ul>
+</nav>
+</div>
+</header><main id="main"><section class="industry-hero-v2"><div class="wrap"><div class="industry-hero-copy"><span class="industry-number hero-enter hero-enter-1">01</span><p class="section-label hero-enter hero-enter-1">POWER &amp; ENERGY</p><h1 class="hero-enter hero-enter-2">China sourcing for power and energy.</h1><p class="lead hero-enter hero-enter-3">Selected power, grid, generator and project-energy materials — reviewed against ratings, project specifications, utility requirements and site conditions.</p><div class="industry-hero-actions hero-enter hero-enter-4"><a class="button" href="send-your-rfq.html">Send Your RFQ →</a><a class="text-link" href="#supply-scope">View supply scope</a></div></div><div class="industry-hero-visual"><img alt="Conceptual visualization of power generation and grid infrastructure" height="1000" src="assets/img/industry-power-energy.jpg" width="1600"/></div></div></section><section class="section" id="supply-scope"><div class="wrap"><div class="section-head"><h2>Potential supply categories</h2><p>The list is indicative. Final scope depends on the RFQ and confirmed supplier capability.</p></div><div class="range-links" role="group" aria-label="Related products"><a class="text-link" href="products-equipment.html#electrical">Electrical components →</a><a class="text-link" href="generators.html">Generator packages →</a><a class="text-link" href="industrial-components.html">Industrial parts →</a></div><div class="list-grid"><div><span>✓</span>Line hardware, fittings and accessories</div><div><span>✓</span>Cable accessories and terminations</div><div><span>✓</span>Selected power-system hardware and accessories</div><div><span>✓</span>Industrial diesel generator sets and control packages</div><div><span>✓</span>Selected transformers, switchgear and electrical equipment</div><div><span>✓</span>Fasteners, earthing and project consumables</div></div></div></section><section class="section soft"><div class="wrap"><div class="section-head"><h2>What must be checked</h2><p>Applicable requirements are confirmed from the client and project documents; the website is not a substitute for the specification.</p></div><div class="cards cards-5"><article class="card"><p class="card-kicker">Review</p><h3>Applicable IEC, SANS, utility or project specifications</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Approved-brand and equivalent-product requirements</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Type-test reports and certification</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Fault levels, ratings, environmental and installation conditions</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article><article class="card"><p class="card-kicker">Review</p><h3>Local-content or designated-product requirements</h3><p>Confirmed before an equivalent product or supply route is recommended.</p></article></div></div></section><section class="section"><div class="wrap"><div class="section-head"><h2>When China sourcing makes sense</h2><p>Commodity or project packages with clear specifications, adequate lead time and sufficient value are the strongest candidates. Utility-approved items, highly project-specific equipment and products requiring local service need earlier compliance review.</p></div><div class="note"><strong>Bid decision principle</strong><p>Proceed only when specification compliance, landed cost, lead time, payment exposure and after-sales responsibility are commercially acceptable together.</p></div></div></section><section class="cta"><div class="wrap cta-inner"><div><h2>Have an RFQ, BOQ or specification?</h2><p>Send the available documents. We will review whether the requirement is suitable for China sourcing and identify the information needed for a reliable quotation.</p></div><a class="button button-light" href="send-your-rfq.html">Send Your RFQ</a></div></section></main><footer class="site-footer"><div class="wrap footer-grid">
 <div><a class="brand footer-brand" href="index.html"><span>HONVAX</span></a><p>China sourcing, product supply and product range development for African businesses.</p></div>
-<div><h2>Explore</h2><a href="products-equipment.html">Products &amp; Equipment</a><a href="industries.html">Industries</a><a href="services.html">Services</a><a href="about.html">About</a></div>
+<div><h2>Explore</h2><a href="products-equipment.html">Products &amp; Equipment</a><a href="industries.html">Industries</a><a href="services.html">Services</a><a href="about.html">About</a><a href="buying-guides.html">Buying Guides</a></div>
 <div><h2>Start a conversation</h2><a href="send-your-rfq.html">Product Enquiry</a><a href="service-enquiry.html">Service Enquiry</a><a href="mailto:info@honvax.com">info@honvax.com</a><p>China Sourcing · Africa Focus</p></div>
 </div><div class="wrap footer-bottom"><span>© <span id="year"></span> HONVAX. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div></footer></body></html>
 
